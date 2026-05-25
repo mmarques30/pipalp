@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipa — Brinquedos artesanais sob encomenda</title>
+  <meta name="description" content="Brinquedos artesanais em madeira maciça, pintura atóxica, feitos sob encomenda com o nome e a história da sua criança." />
+
+  <!-- TEMPLATE: substituir nome "Pipa", número do WhatsApp e textos pela marca real -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream: #F4EEDC;
+      --cream-soft: #FBF6E7;
+      --cream-deep: #ECE3C9;
+      --sage: #9DBC5B;
+      --sage-light: #BED48A;
+      --sage-deep: #5C7A2C;
+      --forest: #243017;
+      --coral: #E66B47;
+      --coral-soft: #F3A78A;
+      --mustard: #ECB13C;
+      --rose: #F0A9B5;
+      --ink: #1B1B1B;
+      --white: #FFFFFF;
+      --radius-card: 28px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--cream-soft);
+      color: var(--forest);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============= NAV ============= */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--cream-soft);
+      border-bottom: 1px solid rgba(36, 48, 23, 0.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: 28px;
+      color: var(--forest);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      background: var(--coral);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-15deg);
+      position: relative;
+    }
+    .logo-mark::after {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      background: var(--mustard);
+      border-radius: 50%;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--forest);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--coral); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--forest);
+      color: var(--cream-soft);
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .nav-cta:hover {
+      background: var(--coral);
+      transform: translateY(-2px);
+    }
+    @media (max-width: 880px) {
+      .nav-links { display: none; }
+    }
+
+    /* ============= HERO ============= */
+    .hero {
+      position: relative;
+      padding: 32px 0 80px;
+      overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute;
+      inset: 32px 24px 80px;
+      max-width: 1192px;
+      margin: 0 auto;
+      background: var(--sage);
+      border-radius: 48px 48px 64px 64px / 48px 48px 96px 96px;
+      z-index: 0;
+      box-shadow: 0 40px 80px -30px rgba(36, 48, 23, 0.3);
+    }
+    .hero-blob::before {
+      content: '';
+      position: absolute;
+      top: -2%;
+      right: -5%;
+      width: 50%;
+      height: 70%;
+      background: var(--sage-light);
+      border-radius: 50% 60% 40% 50% / 50% 40% 60% 50%;
+      opacity: 0.5;
+      filter: blur(20px);
+    }
+    .hero-blob::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      left: -5%;
+      width: 60%;
+      height: 60%;
+      background: var(--sage-deep);
+      border-radius: 60% 40% 50% 70% / 40% 60% 50% 50%;
+      opacity: 0.3;
+      filter: blur(40px);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 80px 56px 64px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: rgba(251, 246, 231, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-pill);
+      color: var(--forest);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--coral);
+      border-radius: 50%;
+    }
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: clamp(48px, 7vw, 92px);
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+      color: var(--cream-soft);
+      margin-bottom: 24px;
+    }
+    .hero h1 .underline {
+      position: relative;
+      display: inline-block;
+    }
+    .hero h1 .underline::after {
+      content: '';
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      bottom: 0.05em;
+      height: 0.18em;
+      background: var(--mustard);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      z-index: -1;
+      transform: rotate(-1deg);
+    }
+    .hero-sub {
+      font-size: clamp(16px, 1.6vw, 19px);
+      color: rgba(251, 246, 231, 0.92);
+      max-width: 480px;
+      margin-bottom: 36px;
+      line-height: 1.55;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 32px;
+      background: var(--cream-soft);
+      color: var(--forest);
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 20px -8px rgba(0,0,0,0.25);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      background: var(--mustard);
+      box-shadow: 0 14px 28px -10px rgba(0,0,0,0.35);
+    }
+    .btn-primary svg { transition: transform 0.2s; }
+    .btn-primary:hover svg { transform: translateX(4px); }
+
+    .hero-note {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(251, 246, 231, 0.7);
+    }
+
+    .hero-illustration {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: floaty 6s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-14px) rotate(2deg); }
+    }
+    .hero-illustration svg {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      filter: drop-shadow(0 30px 30px rgba(0,0,0,0.2));
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 12%;
+      left: -8%;
+      background: var(--cream-soft);
+      padding: 14px 18px;
+      border-radius: 18px;
+      box-shadow: 0 12px 24px -12px rgba(0,0,0,0.3);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--forest);
+      max-width: 200px;
+      line-height: 1.4;
+      animation: floaty 7s ease-in-out infinite reverse;
+    }
+    .hero-badge strong {
+      color: var(--coral);
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 16px;
+    }
+
+    @media (max-width: 880px) {
+      .hero-blob { inset: 16px 12px 60px; border-radius: 36px; }
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 56px 28px 48px;
+        gap: 32px;
+      }
+      .hero-illustration { order: -1; max-width: 340px; margin: 0 auto; }
+      .hero-badge { left: 0; bottom: 5%; }
+    }
+
+    /* ============= PROVOCATION ============= */
+    .provocation {
+      padding: 120px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .provocation::before {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: -100px;
+      width: 380px;
+      height: 380px;
+      background: var(--sage-light);
+      border-radius: 60% 40% 50% 70% / 40% 60% 50% 50%;
+      opacity: 0.4;
+      z-index: 0;
+    }
+    .provocation-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .provocation-visual {
+      position: relative;
+      min-height: 420px;
+    }
+    .provocation-visual svg {
+      width: 100%;
+      height: auto;
+    }
+    .mascot {
+      position: absolute;
+      bottom: -10px;
+      left: 20%;
+      width: 140px;
+      z-index: 2;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 20px;
+    }
+    .provocation h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(28px, 3.4vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--forest);
+      margin-bottom: 28px;
+    }
+    .provocation h2 em {
+      font-style: italic;
+      color: var(--sage-deep);
+    }
+    .provocation p {
+      font-size: 17px;
+      color: var(--forest);
+      margin-bottom: 16px;
+      max-width: 520px;
+    }
+    .provocation-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 16px 18px;
+      background: var(--cream-deep);
+      border-radius: 14px;
+      max-width: 520px;
+    }
+    .provocation-bullet-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: var(--mustard);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .provocation-bullet p {
+      font-size: 15px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    @media (max-width: 880px) {
+      .provocation { padding: 80px 0; }
+      .provocation-inner { grid-template-columns: 1fr; gap: 40px; }
+      .provocation-visual { min-height: 280px; }
+    }
+
+    /* ============= BENEFITS ============= */
+    .benefits {
+      padding: 100px 0;
+      background: var(--cream-deep);
+      position: relative;
+    }
+    .benefits-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 64px;
+    }
+    .benefits-header h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--forest);
+      margin-bottom: 16px;
+    }
+    .benefits-header p {
+      font-size: 17px;
+      color: var(--forest);
+      opacity: 0.75;
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .benefit-card {
+      background: var(--cream-soft);
+      padding: 32px 28px;
+      border-radius: var(--radius-card);
+      position: relative;
+      transition: transform 0.3s;
+    }
+    .benefit-card:hover { transform: translateY(-6px); }
+    .benefit-card:nth-child(1) { background: var(--sage-light); }
+    .benefit-card:nth-child(2) { background: var(--coral-soft); }
+    .benefit-card:nth-child(3) { background: var(--mustard); }
+    .benefit-card:nth-child(4) { background: var(--rose); }
+    .benefit-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .benefit-card h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+    .benefit-card p {
+      font-size: 14.5px;
+      color: var(--forest);
+      opacity: 0.82;
+      line-height: 1.5;
+    }
+    @media (max-width: 980px) {
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============= PROCESS ============= */
+    .process {
+      padding: 120px 0;
+      background: var(--cream-soft);
+    }
+    .process-header {
+      max-width: 720px;
+      margin: 0 auto 72px;
+      text-align: center;
+    }
+    .process-header h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--forest);
+      margin-bottom: 14px;
+    }
+    .process-header p {
+      font-size: 17px;
+      color: var(--forest);
+      opacity: 0.75;
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 56px;
+      left: 16.66%;
+      right: 16.66%;
+      height: 2px;
+      background-image: linear-gradient(to right, var(--sage-deep) 50%, transparent 50%);
+      background-size: 12px 2px;
+      z-index: 0;
+    }
+    .process-step {
+      position: relative;
+      text-align: center;
+      z-index: 1;
+    }
+    .process-step-num {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--cream-soft);
+      border: 3px solid var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: 48px;
+      color: var(--forest);
+      position: relative;
+    }
+    .process-step:nth-child(1) .process-step-num { background: var(--mustard); }
+    .process-step:nth-child(2) .process-step-num { background: var(--coral-soft); }
+    .process-step:nth-child(3) .process-step-num { background: var(--sage-light); }
+    .process-step h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+    .process-step p {
+      font-size: 15.5px;
+      color: var(--forest);
+      opacity: 0.8;
+      max-width: 280px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+    @media (max-width: 880px) {
+      .process-steps { grid-template-columns: 1fr; gap: 48px; }
+      .process-steps::before { display: none; }
+    }
+
+    /* ============= GALLERY ============= */
+    .gallery {
+      padding: 100px 0;
+      background: var(--forest);
+      color: var(--cream-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .gallery-header h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(32px, 4vw, 56px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      max-width: 600px;
+    }
+    .gallery-header p {
+      font-size: 16px;
+      opacity: 0.75;
+      max-width: 360px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .gallery-card {
+      background: var(--cream-soft);
+      border-radius: var(--radius-card);
+      padding: 28px 20px;
+      text-align: center;
+      transition: transform 0.3s;
+      color: var(--forest);
+    }
+    .gallery-card:hover { transform: translateY(-8px) rotate(-1deg); }
+    .gallery-card:nth-child(even):hover { transform: translateY(-8px) rotate(1deg); }
+    .gallery-card-img {
+      aspect-ratio: 1 / 1;
+      background: var(--cream-deep);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .gallery-card:nth-child(1) .gallery-card-img { background: var(--sage-light); }
+    .gallery-card:nth-child(2) .gallery-card-img { background: var(--coral-soft); }
+    .gallery-card:nth-child(3) .gallery-card-img { background: var(--mustard); }
+    .gallery-card:nth-child(4) .gallery-card-img { background: var(--rose); }
+    .gallery-card-img svg { width: 70%; height: 70%; }
+    .gallery-card h4 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    .gallery-card .price {
+      font-size: 13px;
+      opacity: 0.6;
+      font-weight: 500;
+    }
+    @media (max-width: 980px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ============= TESTIMONIAL ============= */
+    .testimonial {
+      padding: 100px 0;
+      background: var(--cream-deep);
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .quote-card {
+      background: var(--cream-soft);
+      padding: 40px;
+      border-radius: var(--radius-card);
+      position: relative;
+    }
+    .quote-card:nth-child(2) {
+      background: var(--sage);
+      color: var(--cream-soft);
+    }
+    .quote-mark {
+      font-family: 'Fraunces', serif;
+      font-size: 80px;
+      line-height: 0.5;
+      color: var(--coral);
+      position: absolute;
+      top: 24px;
+      right: 28px;
+    }
+    .quote-card:nth-child(2) .quote-mark { color: var(--mustard); }
+    .quote-text {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+      max-width: 88%;
+    }
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .quote-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--coral);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream-soft);
+      font-weight: 700;
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+    }
+    .quote-card:nth-child(2) .quote-avatar { background: var(--cream-soft); color: var(--forest); }
+    .quote-author-info { line-height: 1.3; }
+    .quote-author-info strong { font-size: 15px; display: block; }
+    .quote-author-info span { font-size: 13px; opacity: 0.7; }
+    @media (max-width: 880px) {
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .quote-card { padding: 32px 28px; }
+    }
+
+    /* ============= FORM ============= */
+    .form-section {
+      padding: 120px 0;
+      background: var(--cream-soft);
+      position: relative;
+    }
+    .form-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+      background: var(--sage-light);
+      border-radius: 50% 60% 40% 50% / 50% 40% 60% 50%;
+      opacity: 0.4;
+      z-index: 0;
+    }
+    .form-wrapper {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .form-intro h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(34px, 4.2vw, 56px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .form-intro h2 em {
+      font-style: italic;
+      color: var(--coral);
+    }
+    .form-intro p {
+      font-size: 17px;
+      color: var(--forest);
+      opacity: 0.8;
+      margin-bottom: 32px;
+      max-width: 420px;
+    }
+    .form-intro-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .form-intro-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .form-intro-list li::before {
+      content: '';
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF6E7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'></polyline></svg>");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 14px;
+    }
+
+    .form-card {
+      background: var(--forest);
+      padding: 44px 40px;
+      border-radius: 32px;
+      box-shadow: 0 30px 60px -30px rgba(36, 48, 23, 0.4);
+    }
+    .form-card-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--cream-soft);
+      margin-bottom: 8px;
+    }
+    .form-card-sub {
+      font-size: 14px;
+      color: rgba(251, 246, 231, 0.65);
+      margin-bottom: 28px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 16px;
+    }
+    .form-field label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(251, 246, 231, 0.7);
+      margin-bottom: 8px;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      background: rgba(251, 246, 231, 0.06);
+      border: 1.5px solid rgba(251, 246, 231, 0.15);
+      color: var(--cream-soft);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 15px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: rgba(251, 246, 231, 0.35);
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--mustard);
+      background: rgba(251, 246, 231, 0.1);
+    }
+    .form-field select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4EEDC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 18px;
+      padding-right: 44px;
+    }
+    .form-field select option { color: var(--forest); background: var(--cream-soft); }
+    .form-field textarea { resize: vertical; min-height: 92px; }
+    .btn-submit {
+      width: 100%;
+      padding: 18px;
+      background: var(--mustard);
+      color: var(--forest);
+      border: none;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: transform 0.2s, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      background: var(--coral);
+      color: var(--cream-soft);
+    }
+    .form-disclaimer {
+      font-size: 12px;
+      color: rgba(251, 246, 231, 0.5);
+      text-align: center;
+      margin-top: 16px;
+    }
+    @media (max-width: 880px) {
+      .form-wrapper { grid-template-columns: 1fr; gap: 48px; }
+      .form-card { padding: 32px 24px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+    }
+
+    /* ============= FOOTER ============= */
+    footer {
+      padding: 56px 0 32px;
+      background: var(--forest);
+      color: var(--cream-soft);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .footer-brand { max-width: 320px; }
+    .footer-brand .logo { color: var(--cream-soft); margin-bottom: 12px; }
+    .footer-brand p { font-size: 14px; opacity: 0.7; line-height: 1.55; }
+    .footer-cols {
+      display: flex;
+      gap: 56px;
+    }
+    .footer-col h5 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 14px;
+      color: var(--mustard);
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a {
+      color: var(--cream-soft);
+      opacity: 0.7;
+      text-decoration: none;
+      font-size: 14px;
+      transition: opacity 0.2s;
+    }
+    .footer-col a:hover { opacity: 1; }
+    .footer-bottom {
+      border-top: 1px solid rgba(251, 246, 231, 0.12);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAV ================= -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark"></span>
+        Pipa
+      </a>
+      <ul class="nav-links">
+        <li><a href="#galeria">Brinquedos</a></li>
+        <li><a href="#processo">Como funciona</a></li>
+        <li><a href="#historias">Histórias</a></li>
+        <li><a href="#encomendar">Contato</a></li>
+      </ul>
+      <a href="#encomendar" class="nav-cta">
+        Encomendar
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-blob"></div>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <span class="hero-eyebrow">Pipa · Feito à mão em Belo Horizonte</span>
+          <h1>
+            A gente faz <span class="underline">devagar</span> pra criança brincar pra sempre.
+          </h1>
+          <p class="hero-sub">
+            Brinquedos artesanais em madeira maciça, pintados à mão, criados sob encomenda — com o nome, a história e o jeito da sua criança.
+          </p>
+          <div class="hero-actions">
+            <a href="#encomendar" class="btn-primary">
+              Encomendar o meu
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+          <span class="hero-note">Próxima leva · agendamentos abertos até 15/06</span>
+        </div>
+
+        <div class="hero-illustration">
+          <!-- Cavalinho de balanço estilizado -->
+          <svg viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg" aria-label="Cavalinho de balanço artesanal">
+            <!-- Base balanço -->
+            <path d="M 60 360 Q 230 440 400 360 L 380 380 Q 230 450 80 380 Z" fill="#5C7A2C"/>
+            <path d="M 70 350 Q 230 425 390 350" fill="none" stroke="#243017" stroke-width="6" stroke-linecap="round"/>
+            <!-- Corpo do cavalinho -->
+            <ellipse cx="230" cy="240" rx="135" ry="80" fill="#E66B47"/>
+            <ellipse cx="230" cy="240" rx="135" ry="80" fill="none" stroke="#243017" stroke-width="5"/>
+            <!-- Pernas -->
+            <rect x="125" y="280" width="28" height="80" rx="10" fill="#E66B47" stroke="#243017" stroke-width="5"/>
+            <rect x="307" y="280" width="28" height="80" rx="10" fill="#E66B47" stroke="#243017" stroke-width="5"/>
+            <rect x="170" y="290" width="22" height="70" rx="8" fill="#C25437" stroke="#243017" stroke-width="4"/>
+            <rect x="268" y="290" width="22" height="70" rx="8" fill="#C25437" stroke="#243017" stroke-width="4"/>
+            <!-- Pescoço/cabeça -->
+            <path d="M 320 230 Q 360 180 370 130 Q 375 110 395 105 Q 415 105 415 130 L 410 175 Q 405 215 380 240 Z" fill="#E66B47" stroke="#243017" stroke-width="5"/>
+            <!-- Crina -->
+            <path d="M 355 180 Q 340 165 348 145 Q 358 150 360 165 Q 372 145 380 130 Q 388 145 380 165 Q 395 145 405 135 Q 408 155 395 175" fill="#ECB13C" stroke="#243017" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Orelha -->
+            <path d="M 395 120 Q 400 95 410 100 Q 415 115 405 125 Z" fill="#C25437" stroke="#243017" stroke-width="4"/>
+            <!-- Olho -->
+            <circle cx="388" cy="138" r="6" fill="#243017"/>
+            <circle cx="390" cy="136" r="2" fill="#FBF6E7"/>
+            <!-- Sorriso -->
+            <path d="M 395 158 Q 402 162 408 158" fill="none" stroke="#243017" stroke-width="3" stroke-linecap="round"/>
+            <!-- Sela -->
+            <path d="M 175 195 Q 175 175 215 175 L 265 175 Q 295 175 295 200 L 290 215 L 180 215 Z" fill="#ECB13C" stroke="#243017" stroke-width="5"/>
+            <circle cx="200" cy="195" r="4" fill="#243017"/>
+            <circle cx="270" cy="195" r="4" fill="#243017"/>
+            <!-- Rabo -->
+            <path d="M 95 235 Q 60 245 50 280 Q 65 270 80 270 Q 70 290 85 295 Q 95 280 105 270" fill="#ECB13C" stroke="#243017" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Detalhe coração -->
+            <path d="M 230 250 C 220 240, 210 245, 215 258 C 218 268, 230 275, 230 275 C 230 275, 242 268, 245 258 C 250 245, 240 240, 230 250 Z" fill="#FBF6E7"/>
+          </svg>
+
+          <div class="hero-badge">
+            <strong>+ Madeira certificada</strong>
+            Tinta atóxica e selo do IBAMA — pode levar pra boca.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROVOCATION ================= -->
+  <section class="provocation">
+    <div class="container provocation-inner">
+      <div class="provocation-visual">
+        <svg viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg" aria-label="Coleção de brinquedos artesanais">
+          <!-- Blocos empilhados -->
+          <rect x="50" y="280" width="380" height="100" rx="14" fill="#9DBC5B" stroke="#243017" stroke-width="5"/>
+          <!-- Cubo 1 -->
+          <rect x="70" y="200" width="100" height="100" rx="12" fill="#ECB13C" stroke="#243017" stroke-width="5"/>
+          <text x="120" y="270" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="60" fill="#243017">A</text>
+          <!-- Cubo 2 -->
+          <rect x="190" y="180" width="100" height="100" rx="12" fill="#E66B47" stroke="#243017" stroke-width="5"/>
+          <text x="240" y="250" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="60" fill="#FBF6E7">B</text>
+          <!-- Cubo 3 -->
+          <rect x="310" y="200" width="100" height="100" rx="12" fill="#F0A9B5" stroke="#243017" stroke-width="5"/>
+          <text x="360" y="270" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="60" fill="#243017">C</text>
+          <!-- Triângulo -->
+          <path d="M 140 180 L 200 80 L 260 180 Z" fill="#9DBC5B" stroke="#243017" stroke-width="5" stroke-linejoin="round"/>
+          <!-- Esfera no topo -->
+          <circle cx="200" cy="55" r="22" fill="#ECB13C" stroke="#243017" stroke-width="5"/>
+          <!-- Estrela decorativa -->
+          <path d="M 410 80 L 418 105 L 444 105 L 423 120 L 432 145 L 410 130 L 388 145 L 397 120 L 376 105 L 402 105 Z" fill="#E66B47" stroke="#243017" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Coraçãozinho -->
+          <path d="M 60 130 C 50 118, 38 125, 44 140 C 48 152, 64 162, 64 162 C 64 162, 80 152, 84 140 C 90 125, 78 118, 68 130 Z" fill="#F0A9B5" stroke="#243017" stroke-width="4"/>
+        </svg>
+
+        <!-- Mascote -->
+        <svg class="mascot" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-label="Mascote Pipa">
+          <circle cx="70" cy="70" r="50" fill="#ECB13C" stroke="#243017" stroke-width="5"/>
+          <circle cx="55" cy="62" r="6" fill="#243017"/>
+          <circle cx="85" cy="62" r="6" fill="#243017"/>
+          <circle cx="57" cy="60" r="2" fill="#FBF6E7"/>
+          <circle cx="87" cy="60" r="2" fill="#FBF6E7"/>
+          <path d="M 50 85 Q 70 100 90 85" fill="none" stroke="#243017" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="42" cy="75" r="5" fill="#E66B47" opacity="0.6"/>
+          <circle cx="98" cy="75" r="5" fill="#E66B47" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <div class="provocation-text">
+        <span class="eyebrow">Brinquedo não é descartável</span>
+        <h2>
+          Você já reparou que quase todo brinquedo de hoje <em>cabe num saco de lixo</em> em poucos meses?
+        </h2>
+        <p>
+          A gente cresceu vendo brincadeiras durarem geração inteira. Cavalinho do avô, cubinho da mãe, boneca da tia. Eles tinham peso, cheiro, memória.
+        </p>
+        <p>
+          A Pipa nasceu pra resgatar isso. Cada brinquedo é feito sob encomenda na nossa oficina em Belo Horizonte — madeira maciça, lixada na mão, pintada com tinta atóxica e assinada com o nome da criança no fundo.
+        </p>
+        <div class="provocation-bullet">
+          <span class="provocation-bullet-icon">★</span>
+          <p>Brinquedo que sua filha vai dar pra filha dela. Sério.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BENEFITS ================= -->
+  <section class="benefits" id="produtos">
+    <div class="container">
+      <div class="benefits-header">
+        <h2>Por que cabe na sua casa (e fica)</h2>
+        <p>Quatro razões pra trocar a próxima caixa de plástico por algo que sua criança vai lembrar quando crescer.</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#243017" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Madeira de manejo</h3>
+          <p>Pinus e MDF F4 com certificação. Sem espinho, sem farpa, sem dor de cabeça.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#243017" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+              <line x1="9" y1="9" x2="9.01" y2="9"/>
+              <line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+          </div>
+          <h3>Tinta que pode na boca</h3>
+          <p>Pigmentos atóxicos à base d'água. Aprovados pelo Inmetro pra bebê de 0+.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#243017" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <h3>Sob a sua medida</h3>
+          <p>Cor, tamanho, nome da criança e até a história favorita dela entram no projeto.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#243017" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>Feito pra durar décadas</h3>
+          <p>Garantia vitalícia de reparo. Caiu, lascou, descascou? A gente conserta de graça.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="process" id="processo">
+    <div class="container">
+      <div class="process-header">
+        <h2>Três passos. Sem mistério.</h2>
+        <p>Da primeira conversa até o brinquedo chegar na sua porta — em 21 dias.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="process-step-num">1</div>
+          <h3>Conta sua história</h3>
+          <p>Você preenche o formulário falando da criança e a gente liga em até 24h pra desenhar junto.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num">2</div>
+          <h3>A gente projeta</h3>
+          <p>Você aprova o esboço, escolhe as cores e a oficina começa a serrar, lixar e pintar.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num">3</div>
+          <h3>Chega em casa</h3>
+          <p>Em até 21 dias o brinquedo aparece embalado em algodão, com o nome da criança gravado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+  <section class="gallery" id="galeria">
+    <div class="container">
+      <div class="gallery-header">
+        <h2>Quatro brinquedos que a gente adora fazer.</h2>
+        <p>Cada um sai diferente. É isso que a gente quer.</p>
+      </div>
+      <div class="gallery-grid">
+
+        <div class="gallery-card">
+          <div class="gallery-card-img">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="55" width="60" height="35" rx="6" fill="#E66B47" stroke="#243017" stroke-width="3"/>
+              <text x="50" y="83" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="22" fill="#FBF6E7">P</text>
+              <rect x="30" y="25" width="40" height="30" rx="5" fill="#ECB13C" stroke="#243017" stroke-width="3"/>
+              <text x="50" y="50" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="20" fill="#243017">A</text>
+              <path d="M 35 25 L 50 8 L 65 25 Z" fill="#9DBC5B" stroke="#243017" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h4>Cubo de letras</h4>
+          <span class="price">A partir de R$ 280</span>
+        </div>
+
+        <div class="gallery-card">
+          <div class="gallery-card-img">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <path d="M 15 78 Q 50 92 85 78 L 80 84 Q 50 96 20 84 Z" fill="#243017"/>
+              <ellipse cx="50" cy="58" rx="28" ry="16" fill="#E66B47" stroke="#243017" stroke-width="3"/>
+              <rect x="28" y="65" width="6" height="15" rx="2" fill="#E66B47" stroke="#243017" stroke-width="2.5"/>
+              <rect x="66" y="65" width="6" height="15" rx="2" fill="#E66B47" stroke="#243017" stroke-width="2.5"/>
+              <path d="M 72 55 Q 82 42 85 32 Q 88 28 92 32 Q 92 42 84 55 Z" fill="#E66B47" stroke="#243017" stroke-width="2.5"/>
+              <circle cx="85" cy="40" r="2" fill="#243017"/>
+              <path d="M 78 48 Q 75 45 77 42" stroke="#ECB13C" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <h4>Cavalinho</h4>
+          <span class="price">A partir de R$ 690</span>
+        </div>
+
+        <div class="gallery-card">
+          <div class="gallery-card-img">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="40" width="60" height="30" rx="6" fill="#243017"/>
+              <rect x="22" y="42" width="56" height="26" rx="4" fill="#9DBC5B" stroke="#243017" stroke-width="2"/>
+              <circle cx="30" cy="75" r="8" fill="#243017"/>
+              <circle cx="30" cy="75" r="3" fill="#FBF6E7"/>
+              <circle cx="70" cy="75" r="8" fill="#243017"/>
+              <circle cx="70" cy="75" r="3" fill="#FBF6E7"/>
+              <path d="M 80 50 Q 92 40 92 28" stroke="#243017" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <circle cx="92" cy="28" r="5" fill="#E66B47" stroke="#243017" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <h4>Carrinho de puxar</h4>
+          <span class="price">A partir de R$ 420</span>
+        </div>
+
+        <div class="gallery-card">
+          <div class="gallery-card-img">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="35" r="18" fill="#FBF6E7" stroke="#243017" stroke-width="3"/>
+              <circle cx="43" cy="33" r="2.5" fill="#243017"/>
+              <circle cx="57" cy="33" r="2.5" fill="#243017"/>
+              <path d="M 43 40 Q 50 45 57 40" stroke="#243017" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="35" cy="38" r="2" fill="#F0A9B5"/>
+              <circle cx="65" cy="38" r="2" fill="#F0A9B5"/>
+              <rect x="40" y="53" width="20" height="22" rx="4" fill="#F0A9B5" stroke="#243017" stroke-width="3"/>
+              <rect x="26" y="58" width="14" height="6" rx="3" fill="#F0A9B5" stroke="#243017" stroke-width="2.5"/>
+              <rect x="60" y="58" width="14" height="6" rx="3" fill="#F0A9B5" stroke="#243017" stroke-width="2.5"/>
+              <rect x="42" y="75" width="7" height="14" rx="3" fill="#243017"/>
+              <rect x="51" y="75" width="7" height="14" rx="3" fill="#243017"/>
+            </svg>
+          </div>
+          <h4>Boneca de pano</h4>
+          <span class="price">A partir de R$ 350</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIAL ================= -->
+  <section class="testimonial" id="historias">
+    <div class="container">
+      <div class="testimonial-grid">
+        <div class="quote-card">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">
+            Pedi um cavalinho com o nome do Bento gravado. Hoje ele dorme abraçado nele. Sério, não troco por nada.
+          </p>
+          <div class="quote-author">
+            <div class="quote-avatar">CM</div>
+            <div class="quote-author-info">
+              <strong>Carolina Mattos</strong>
+              <span>Mãe do Bento, 2 anos · BH</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-card">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">
+            Comprei o cubo de letras quando minha filha nasceu. Hoje ela tem 7 anos e ainda brinca todo dia. Vale cada centavo.
+          </p>
+          <div class="quote-author">
+            <div class="quote-avatar">RF</div>
+            <div class="quote-author-info">
+              <strong>Rafael Ferreira</strong>
+              <span>Pai da Laura, 7 anos · Nova Lima</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FORM ================= -->
+  <section class="form-section" id="encomendar">
+    <div class="container form-wrapper">
+      <div class="form-intro">
+        <span class="eyebrow">Vamos começar</span>
+        <h2>Conta da sua <em>criança</em> pra gente.</h2>
+        <p>A gente abre 12 encomendas por mês. Quando você manda o formulário, entramos em contato em até 24h pra desenhar o brinquedo junto.</p>
+        <ul class="form-intro-list">
+          <li>Atendimento direto com a oficina, sem intermediário</li>
+          <li>Orçamento sem compromisso</li>
+          <li>10% de desconto pra encomenda fechada até dia 15</li>
+        </ul>
+      </div>
+
+      <form class="form-card" id="encomendaForm" onsubmit="enviarParaWhatsapp(event)">
+        <h3 class="form-card-title">Quero meu orçamento</h3>
+        <p class="form-card-sub">Leva uns 90 segundos. Prometido.</p>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Ex: Mariana Marques" required />
+          </div>
+          <div class="form-field">
+            <label for="whatsapp">Seu WhatsApp</label>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="(31) 9 9999-9999" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="crianca">Nome da criança</label>
+            <input type="text" id="crianca" name="crianca" placeholder="Como ela é chamada?" required />
+          </div>
+          <div class="form-field">
+            <label for="idade">Idade</label>
+            <input type="text" id="idade" name="idade" placeholder="Ex: 3 anos" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="tipo">Qual brinquedo te interessa?</label>
+          <select id="tipo" name="tipo" required>
+            <option value="" disabled selected>Escolhe um</option>
+            <option value="Cubo de letras">Cubo de letras</option>
+            <option value="Cavalinho de balanço">Cavalinho de balanço</option>
+            <option value="Carrinho de puxar">Carrinho de puxar</option>
+            <option value="Boneca de pano">Boneca de pano</option>
+            <option value="Quero um projeto único">Quero um projeto único</option>
+            <option value="Não sei ainda">Ainda não sei — me ajuda</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="obs">Tem alguma ocasião ou ideia?</label>
+          <textarea id="obs" name="obs" placeholder="Aniversário, chá de bebê, cor preferida, tema favorito da criança..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          Chamar no WhatsApp
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.5.2-.7.2-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/>
+            <path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-3.9 1 1-3.8-.2-.4C2.4 15.7 2 13.9 2 12c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10z"/>
+          </svg>
+        </button>
+
+        <p class="form-disclaimer">A gente abre seu WhatsApp com a mensagem pronta. Você só clica em enviar.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-mark"></span>
+            Pipa
+          </a>
+          <p>Brinquedos artesanais em madeira maciça, feitos sob encomenda na nossa oficina em Belo Horizonte.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h5>Brinquedos</h5>
+            <ul>
+              <li><a href="#galeria">Cubo de letras</a></li>
+              <li><a href="#galeria">Cavalinho</a></li>
+              <li><a href="#galeria">Carrinho</a></li>
+              <li><a href="#galeria">Boneca de pano</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Pipa</h5>
+            <ul>
+              <li><a href="#processo">Como funciona</a></li>
+              <li><a href="#historias">Histórias</a></li>
+              <li><a href="#encomendar">Encomendar</a></li>
+              <li><a href="https://instagram.com/pipa" target="_blank" rel="noopener">Instagram</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Pipa Brinquedos · CNPJ 00.000.000/0001-00</span>
+        <span>Belo Horizonte · Minas Gerais</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Substitua pelo número da loja (com DDI + DDD, sem espaços ou símbolos)
+    const NUMERO_WHATSAPP = "5531999999999";
+
+    // Scroll suave em todos os links âncora (evita o iframe abrir nova janela)
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        // Logo / links com href="#" voltam pro topo
+        if (href === '#') {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const target = document.getElementById(href.slice(1));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    function enviarParaWhatsapp(event) {
+      event.preventDefault();
+      const f = event.target;
+      const nome = f.nome.value.trim();
+      const whats = f.whatsapp.value.trim();
+      const crianca = f.crianca.value.trim();
+      const idade = f.idade.value.trim();
+      const tipo = f.tipo.value;
+      const obs = f.obs.value.trim();
+
+      const msg =
+`Oi, vim do site da Pipa e queria fazer um orçamento.
+
+Meu nome: ${nome}
+Meu WhatsApp: ${whats}
+Criança: ${crianca}, ${idade}
+Brinquedo: ${tipo}
+${obs ? "Detalhes: " + obs : ""}`;
+
+      const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
