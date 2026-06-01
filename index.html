@@ -1409,6 +1409,9 @@
     // Substitua pelo número da loja (com DDI + DDD, sem espaços ou símbolos)
     const NUMERO_WHATSAPP = "5531999999999";
 
+    // Endpoint do Google Apps Script (Web App)
+    const ENDPOINT_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwE_LefSY6qJhHOAGqaAo5HJCLl7VmygZ9-pDsPCxu5oOE3LOuEr7QF0gTgI5tJL9XFgg/exec";
+
     // Scroll suave em todos os links âncora (evita o iframe abrir nova janela)
     document.querySelectorAll('a[href^="#"]').forEach(link => {
       link.addEventListener('click', e => {
@@ -1427,7 +1430,7 @@
       });
     });
 
-    function enviarParaWhatsapp(event) {
+    async function enviarParaWhatsapp(event) {
       event.preventDefault();
       const f = event.target;
       const nome = f.nome.value.trim();
@@ -1437,6 +1440,35 @@
       const tipo = f.tipo.value;
       const obs = f.obs.value.trim();
 
+      // Botão em estado "Enviando..."
+      const btn = f.querySelector('.btn-submit');
+      const htmlOriginal = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = 'Enviando...';
+
+      // Payload pro Apps Script (chave-valor que vai virar coluna na planilha)
+      const payload = {
+        nome: nome,
+        whatsapp: whats,
+        nome_crianca: crianca,
+        idade_crianca: idade,
+        brinquedo_interesse: tipo,
+        observacao: obs
+      };
+
+      // Grava no Sheets via Apps Script — não trava o WhatsApp se falhar
+      try {
+        await fetch(ENDPOINT_APPS_SCRIPT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn('Falha ao gravar lead (seguindo pro WhatsApp):', err);
+      }
+
+      // Monta a mensagem do WhatsApp
       const msg =
 `Oi, vim do site da Pipa e queria fazer um orçamento.
 
@@ -1448,6 +1480,10 @@ ${obs ? "Detalhes: " + obs : ""}`;
 
       const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(msg)}`;
       window.open(url, "_blank");
+
+      // Restaura o botão
+      btn.disabled = false;
+      btn.innerHTML = htmlOriginal;
     }
   </script>
 
